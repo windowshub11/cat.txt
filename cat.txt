@@ -1,0 +1,118 @@
+def matrix_addition(matrix1,matrix2):
+    #Ensure the matrices are of the same size
+    if len(matrix1) != len(matrix2) or len(matrix1[0]) != len(matrix2[0]) :
+        print("\nMatrics should have the same dimensions for addition.")
+        return None
+
+    result = []
+    for i in range (len(matrix1)):
+        row = []
+        for j in range(len(matrix1[0])) :
+            row.append(matrix1[i][j] + matrix2[i][j])
+        result.append(row)
+    return result
+
+def matrix_multiplication(matrix1,matrix2):
+    #Ensure matrix multiplication is possible (columns of matrix1 must be equal to rows of matrix2)
+    if len(matrix1[0]) != len(matrix2):
+        print("\nMatrices cannot be multiplied due to the incomplete dimensions.")
+        return None
+
+    result = []
+    for i in range(len(matrix1)):
+        row = []
+        for j in range(len(matrix2[0])):
+            sum = 0
+            for k in range(len(matrix1[0])):
+                sum += matrix1[i][k] * matrix2[k][j]
+            row.append(sum)
+        result.append(row)
+    return result
+
+def matrix_transpose(matrix):
+    result = []
+    for i in range(len(matrix[0])):
+        row = []
+        for j in range(len(matrix)):
+            row.append(matrix[j][i])
+        result.append(row) 
+    return result
+
+def print_matrix(matrix):
+    for row in matrix:
+        print(" ".join(map(str, row)))
+
+def input_matrix(rows, cols):
+    matrix = []
+    for i in range(rows):
+        row = list(map(int, input(f"Enter row (i+1) (space-seperated): ").split()))
+        matrix.append(row)
+    return matrix
+
+def main():
+    while True:
+        print("\n Matrix Operations Menu:")
+        print("1. Matrix Addition")
+        print("2. Matrix Multiplication")
+        print("3. Matrix Transpose")
+        print("4. Exit")
+
+        print(" ")
+        choice = input("Enter your choice from (1 to 4): ")
+
+        if choice == '1':
+            print("\n Matrix Addition:")
+            rows = int(input("Enter the number of rows:"))
+            cols = int(input("Enter the number of columns:"))
+
+            print("\nEnter the element of first matrix:")
+            matrix1 = input_matrix(rows, cols)
+
+            print("\nEnter the element of second matrix:")
+            matrix2 = input_matrix(rows, cols)
+
+            result = matrix_addition(matrix1 , matrix2)
+            if result:
+                print("\n Additioned Matrix:")
+                print_matrix(result)
+
+        elif choice == '2':
+            print("\n Matrix Multiplication:")
+            rows1 = int(input("Enter the number of rows for the first matrix: "))
+            cols1 = int(input("Enter the number of columns for the first matrix: "))
+
+            print("\nEnter the element of first matrix:")
+            matrix1 = input_matrix(rows1, cols1)
+
+            rows2 = int(input("Enter the number of rows for the second matrix: "))
+            cols2 = int(input("Enter the number of columns for the second matrix: "))
+
+            print("\nEnter the element of second matrix:")
+            matrix2 = input_matrix(rows2, cols2)
+
+            result = matrix_multiplication(matrix1,matrix2)
+            if result:
+                print("\nResultant Matrix:")
+                print_matrix(result)
+
+        elif choice == '3':
+            print("\nMatrix Transpose:")
+            rows = int(input("Enter the number of rows:"))
+            cols = int(input("Enter the number of columns:"))
+
+            print("\nEnter the element of matrix:")
+            matrix = input_matrix(rows, cols)
+
+            result = matrix_transpose(matrix)
+            print("\nTransposed Matrix:")
+            print_matrix(result)
+
+        elif choice == '4':
+            print("\nExiting the program.")
+            break
+
+        else:
+            print("\nInvalid choice. please try again.")
+
+if __name__ == "__main__":
+    main()
