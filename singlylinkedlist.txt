@@ -1,0 +1,51 @@
+class node:
+    def __init__(self,data):
+        self.data=data
+        self.prev=None
+        self.next=None
+class DoublylinkedList:
+    def __init__(self):
+        self.head=None
+    def insert(self,data):
+        new_node=node(data)
+        if self.head is None:
+            self.head=new_node
+            return
+        temp=self.head
+        while temp.next:
+            temp=temp.next
+        temp.next=new_node
+        new_node.prev=temp
+    #sort the double link list bubble short
+    def sort(self):
+        if self.head is None:
+            return
+        swapped =True
+        while swapped:
+            swapped=False
+            temp=self.head
+            while temp.next:
+                if temp.data>temp.next.data:
+                    #Swap Value
+                    temp.data,temp.next.data=temp.next.data,temp.data
+                    swapped=True
+                temp=temp.next
+    #Display List
+    def display(self):
+        temp=self.head
+        while temp:
+            print(temp.data,end="")
+            temp=temp.next
+        print()
+    #Main Loop
+if __name__ =="__main__":
+    dll=DoublylinkedList()
+    n=int(input("Enter Number of node:"))
+    for i in range(n):
+        data=int(input(f"Enter value for Node {i+1}:"))
+        dll.insert(data)
+    print("\nOriginal Double Linked List:")
+    dll.display()
+    dll.sort()
+    print("Sorted doubly Linked list")
+    dll.display()
